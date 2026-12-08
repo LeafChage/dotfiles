@@ -9,16 +9,17 @@ vim.filetype.add({
 })
 
 util.mapping_file({
-    { pattern = "*.ejs,*._ejs",                             filetype = "ejs" },
-    { pattern = "*.pug",                                    filetype = "pug" },
-    { pattern = "*.fs,*.fsx",                               filetype = "fsharp" },
-    { pattern = "*.fsproj",                                 filetype = "xml" },
-    { pattern = "*.es6",                                    filetype = "javascript" },
-    { pattern = "*.ros,*.asd",                              filetype = "lisp" },
-    { pattern = "*.phtml",                                  filetype = "html" },
-    { pattern = "*.conf",                                   filetype = "conf" },
-    { pattern = "*.ts",                                     filetype = "typescript" },
-    { pattern = "*.tsx",                                    filetype = "typescript.tsx" },
+    { pattern = "*.plist",                                  filetype = "xml"                 },
+    { pattern = "*.ejs,*._ejs",                             filetype = "ejs"                 },
+    { pattern = "*.pug",                                    filetype = "pug"                 },
+    { pattern = "*.fs,*.fsx",                               filetype = "fsharp"              },
+    { pattern = "*.fsproj",                                 filetype = "xml"                 },
+    { pattern = "*.es6",                                    filetype = "javascript"          },
+    { pattern = "*.ros,*.asd",                              filetype = "lisp"                },
+    { pattern = "*.phtml",                                  filetype = "html"                },
+    { pattern = "*.conf",                                   filetype = "conf"                },
+    { pattern = "*.ts",                                     filetype = "typescript"          },
+    { pattern = "*.tsx",                                    filetype = "typescript.tsx"      },
     { pattern = "docker-compose*.yaml,docker-compose*.yml", filetype = "yaml.docker-compose" }
 })
 
