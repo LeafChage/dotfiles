@@ -24,7 +24,6 @@ local other = {
     'nvim-lualine/lualine.nvim',
     'editorconfig/editorconfig-vim',
     'Shougo/vimshell',
-    "tpope/vim-fugitive",
     {
         -- カーソル下のハイライトをトグルする space+mで検索
         't9md/vim-quickhl',
@@ -135,11 +134,33 @@ local core = {
     ---
     {
         "LeafChage/tt",
+        -- dir = "~/project/tt",
         config = function()
             require("tt").setup({
                 layout = "float",
             })
         end,
+    },
+    "lewis6991/gitsigns.nvim",
+    {
+        "kdheepak/lazygit.nvim",
+        lazy = false,
+        dependencies = {
+            "nvim-lua/plenary.nvim",
+        },
+        cmd = {
+            "LazyGit",
+            "LazyGitConfig",
+            "LazyGitCurrentFile",
+            "LazyGitFilter",
+            "LazyGitFilterCurrentFile",
+        },
+        config = function()
+            load_extention('x-lazygit')
+        end,
+        keys = {
+            { "<leader>gg", [[<CMD>LazyGit<CR>]], },
+        }
     },
     {
         'nvim-telescope/telescope.nvim',

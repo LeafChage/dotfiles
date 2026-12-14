@@ -16,7 +16,7 @@ vim.keymap.set('n', "<C-t>q", "<CMD>tabc<CR>", opt)
 ---
 vim.cmd.set("sh=bash") -- TerminalModeをbashで開く"
 -- vim.keymap.set('t', "<ESC>", [[<C-\><C-n>]], opt)
-vim.keymap.set('t', "<Leader>.", [[<C-\><C-n>]], opt)
+vim.keymap.set('t', "<Leader>,", [[<C-\><C-n>]], opt)
 
 ---
 --- key mapping

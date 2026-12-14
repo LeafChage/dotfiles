@@ -115,6 +115,7 @@ vim.lsp.config('clangd', {
         "clangd",
         "--offset-encoding=utf-16", -- LSPのoffsetエンコーディングを明示
         "--pch-storage=memory",     -- PCHをメモリに保持（スピードアップ＆同期安定）
+        "--query-driver=**/arm-none-eabi-*",
     },
     flags = {
         allow_incremental_sync = false, -- 差分同期を無効化
