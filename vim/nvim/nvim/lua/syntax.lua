@@ -1,5 +1,3 @@
-vim.cmd("syntax on")
-
 vim.g.t_Co = 256
 vim.g.termguicolors = true
 
