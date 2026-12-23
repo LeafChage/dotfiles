@@ -1,16 +1,20 @@
 --- File Module
 local File = {}
 
---- @param name string
+--- @param path string
+--- @param type "file"|"directory"|nil
 --- @return boolean
-File.exist = function(name)
-    local f = io.open(name, "r")
-    if f ~= nil then
-        io.close(f)
-        return true
-    else
+File.exist = function(path, type)
+    local stats = vim.uv.fs_stat(path)
+    if stats == nil then
         return false
     end
+
+    if type == nil then
+        return true
+    end
+
+    return stats.type == type
 end
 
 --- @param name string

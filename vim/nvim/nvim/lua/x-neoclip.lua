@@ -2,16 +2,8 @@ local ok, neoclip = pcall(require, 'neoclip')
 if not ok then return end
 
 local DBCMD = "sqlite3"
-
 local checkExistSqlite = function()
-    local handle = io.popen("which " .. DBCMD)
-    if (handle == nil) then
-        return false
-    end
-    ---@type string
-    local result = handle:read('*a')
-    handle:close();
-    -- return result:match(DBCMD) ~= nil
+    -- return vim.fn.executable(DBCMD) == 1
     return false
 end
 

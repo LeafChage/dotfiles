@@ -71,6 +71,23 @@ local other = {
     },
 }
 
+local treesitter = {
+    {
+        "nvim-treesitter/nvim-treesitter",
+        breanch = "main",
+        config = function()
+            load_extention('x-treesitter')
+        end,
+    },
+    -- {
+        -- ""
+        -- build = function(opts)
+        --     -- x-treesitter.lua define the variable of g:treesitter_path to install treesitter library
+        --     local output = vim.fs.joinpath(vim.g.treesitter_path, "~~~.so")
+        -- end
+    -- }
+}
+
 local core = {
     --
     -- lsp
@@ -121,13 +138,6 @@ local core = {
             'nvim-tree/nvim-web-devicons',
             "nvim-treesitter/nvim-treesitter",
         },
-    },
-    {
-        "nvim-treesitter/nvim-treesitter",
-        breanch = "main",
-        config = function()
-            load_extention('x-treesitter')
-        end
     },
     ---
     --- fuzzy finder
@@ -371,6 +381,7 @@ local clj = {
 
 lazy.setup(concat(
     other
+    , treesitter
     , core
     , colorscheme
     , markdown
