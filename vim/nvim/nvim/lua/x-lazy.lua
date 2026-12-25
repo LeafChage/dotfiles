@@ -20,6 +20,16 @@ end
 
 local lazy = load_extention("lazy")
 
+local git = {
+    "tpope/vim-fugitive",
+    {
+        "lewis6991/gitsigns.nvim",
+        keys = {
+            { "<leader>gg", [[<CMD>Gitsigns diff<CR>]], },
+        }
+    },
+}
+
 local other = {
     'nvim-lualine/lualine.nvim',
     'editorconfig/editorconfig-vim',
@@ -80,11 +90,11 @@ local treesitter = {
         end,
     },
     -- {
-        -- ""
-        -- build = function(opts)
-        --     -- x-treesitter.lua define the variable of g:treesitter_path to install treesitter library
-        --     local output = vim.fs.joinpath(vim.g.treesitter_path, "~~~.so")
-        -- end
+    -- ""
+    -- build = function(opts)
+    --     -- x-treesitter.lua define the variable of g:treesitter_path to install treesitter library
+    --     local output = vim.fs.joinpath(vim.g.treesitter_path, "~~~.so")
+    -- end
     -- }
 }
 
@@ -151,27 +161,9 @@ local core = {
             })
         end,
     },
-    "lewis6991/gitsigns.nvim",
-    {
-        "kdheepak/lazygit.nvim",
-        lazy = false,
-        dependencies = {
-            "nvim-lua/plenary.nvim",
-        },
-        cmd = {
-            "LazyGit",
-            "LazyGitConfig",
-            "LazyGitCurrentFile",
-            "LazyGitFilter",
-            "LazyGitFilterCurrentFile",
-        },
-        config = function()
-            load_extention('x-lazygit')
-        end,
-        keys = {
-            { "<leader>gg", [[<CMD>LazyGit<CR>]], },
-        }
-    },
+    ---
+    --- telescope
+    ---
     {
         'nvim-telescope/telescope.nvim',
         lazy = false,
@@ -279,6 +271,16 @@ local lua = {
 }
 
 local local_plugins = {
+    {
+        dir = "~/project/swank-nvim/",
+        keys = {
+            { "<Leader>rc", [[ <cmd>SwankConnect<cr> ]] },
+            { "<Leader>rr", [[ <cmd>SwankEval<cr> ]] },
+            { "<Leader>rg", [[ <cmd>SwankRestart<cr> ]] },
+            { "<Leader>ro", [[ <cmd>SwankOutput<cr> ]] },
+            { "<Leader>ri", [[ <cmd>SwankInput<cr> ]] },
+        }
+    }
 }
 
 local dap = {
@@ -315,22 +317,6 @@ local dap = {
         },
         config = function()
             local mason = load_extention("x-mason-dap")
-        end
-    }
-}
-
-local lisp = {
-    {
-        "monkoose/nvlime",
-        dependencies = {
-            'guns/vim-sexp',
-            'monkoose/parsley',
-            'hrsh7th/nvim-cmp',
-        },
-        ft = { "lisp" },
-        config = function()
-            local nvlime = load_extention("x-nvlime")
-            nvlime.setup()
         end
     }
 }
@@ -381,6 +367,7 @@ local clj = {
 
 lazy.setup(concat(
     other
+    , git
     , treesitter
     , core
     , colorscheme
@@ -388,7 +375,6 @@ lazy.setup(concat(
     , ruby
     , lua
     , local_plugins
-    , lisp
     , clj
     , dap
 ), {})
